@@ -1,9 +1,13 @@
-# exports bruts du logiciel (à préparer avec scripts/preparer-publication.mjs, jamais à publier tels quels)
+# exports de PZORT, registres et documents : jamais dans ce dépôt
 Publication-verification/
 export/
-# données du logiciel : jamais dans ce dépôt
+registre-authenticite.json
+*.pdf
 *.bpfbak
+# bases et configuration locales de Cloudflare (contiennent des secrets ou des données)
+.wrangler/
+.dev.vars
 *.sqlite
 *.db
-.DS_Store
 node_modules/
+.DS_Store

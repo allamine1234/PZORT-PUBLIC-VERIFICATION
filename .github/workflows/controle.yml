@@ -1,5 +1,5 @@
 name: Contrôle du portail
-# Contrôle seulement : aucune publication ni aucun déploiement n'est fait par ce flux.
+# Contrôles seulement : ce flux ne publie ni ne déploie rien.
 on:
   push:
   pull_request:
@@ -13,4 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/verifier-publication.mjs public
+      - run: node scripts/verifier-depot.mjs
+      - run: node --test test/api.test.mjs
