@@ -1,0 +1,9 @@
+# exports bruts du logiciel (à préparer avec scripts/preparer-publication.mjs, jamais à publier tels quels)
+Publication-verification/
+export/
+# données du logiciel : jamais dans ce dépôt
+*.bpfbak
+*.sqlite
+*.db
+.DS_Store
+node_modules/

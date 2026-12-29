@@ -1,0 +1,16 @@
+name: Contrôle du portail
+# Contrôle seulement : aucune publication ni aucun déploiement n'est fait par ce flux.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verifier-publication.mjs public
