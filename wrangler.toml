@@ -1,0 +1,24 @@
+# Configuration Cloudflare Workers du portail de vérification PZORT.
+# Aucun secret dans ce fichier : ADMIN_JETON_SHA256 se déclare avec « npx wrangler secret put ADMIN_JETON_SHA256 ».
+name = "pzort-verification"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+# Base de données : créer la base avec « npx wrangler d1 create pzort-verification », puis reporter ici son identifiant.
+[[d1_databases]]
+binding = "DB"
+database_name = "pzort-verification"
+database_id = "A-RENSEIGNER-APRES-CREATION-DE-LA-BASE"
+migrations_dir = "migrations"
+
+[vars]
+ANCIENNETE_MAX_JOURS = "30"
+
+# PZORT_CLE_PUBLIQUE (clé PUBLIQUE de l'émetteur, JWK) et ADMIN_JETON_SHA256 (empreinte du jeton d'administration) se déclarent
+# comme secrets : « npx wrangler secret put PZORT_CLE_PUBLIQUE » et « npx wrangler secret put ADMIN_JETON_SHA256 ».
+# Un secret est conservé d'un déploiement à l'autre ; une variable écrite ici remplacerait celle du tableau de bord.

@@ -1,0 +1,17 @@
+name: Contrôle du portail
+# Contrôles seulement : ce flux ne publie ni ne déploie rien.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verifier-depot.mjs
+      - run: node --test test/api.test.mjs

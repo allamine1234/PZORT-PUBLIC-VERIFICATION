@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vérification d'un document - PZORT</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/pzort.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/commun.js" defer></script>
+<script src="/assets/verifier.js" defer></script>
+</head>
+<body>
+<header class="barre"><div class="w"><img src="/assets/pzort.svg" alt=""><div><div class="nom">PZORT</div><div class="sous">Vérification des documents</div></div>
+<nav><a href="/">Accueil</a><a href="/verifier/">Vérifier un document</a><a href="/confidentialite/">Données et confidentialité</a></nav></div></header>
+<main>
+<div class="carte"><h2>Vérifier un document</h2>
+<form class="saisie" id="f"><input id="r" placeholder="AUTH-AAAA-000000" autocomplete="off" spellcheck="false" aria-label="Référence de vérification"><button class="btn" type="submit">Vérifier</button><button class="btn s" type="button" id="cam" hidden>Scanner le QR code</button></form>
+<video id="v" hidden playsinline muted></video><p class="note" id="aide">Scannez le QR code du document ou saisissez sa référence.</p></div>
+<div id="out" aria-live="polite"></div>
+</main>
+<footer>Le résultat reflète le dernier registre signé publié par l'émetteur. Ce portail ne constitue ni une certification réglementaire, ni une preuve d'autorisation de l'émetteur. <a href="/confidentialite/">Données et confidentialité</a></footer>
+</body>
+</html>

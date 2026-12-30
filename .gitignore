@@ -1,0 +1,13 @@
+# exports de PZORT, registres et documents : jamais dans ce dépôt
+Publication-verification/
+export/
+registre-authenticite.json
+*.pdf
+*.bpfbak
+# bases et configuration locales de Cloudflare (contiennent des secrets ou des données)
+.wrangler/
+.dev.vars
+*.sqlite
+*.db
+node_modules/
+.DS_Store

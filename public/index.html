@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PZORT - Vérification des documents</title>
+<meta name="description" content="Vérifiez l'authenticité et le statut d'un document émis avec PZORT à partir de son QR code ou de sa référence.">
+<meta name="robots" content="index,nofollow">
+<link rel="icon" href="/assets/pzort.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/commun.js" defer></script>
+<script src="/assets/accueil.js" defer></script>
+</head>
+<body>
+<header class="barre"><div class="w"><img src="/assets/pzort.svg" alt=""><div><div class="nom">PZORT</div><div class="sous">Vérification des documents</div></div>
+<nav><a href="/">Accueil</a><a href="/verifier/">Vérifier un document</a><a href="/confidentialite/">Données et confidentialité</a></nav></div></header>
+
+<section class="hero"><div class="w">
+<h1>Vérifiez l'authenticité et le statut d'un document</h1>
+<p>Scannez le QR code imprimé sur le document, ou saisissez sa référence de vérification. Le résultat provient du registre signé électroniquement par l'émetteur du document.</p>
+<div class="carte">
+<form class="saisie" id="f" action="/verifier/" method="get"><input id="r" name="r" placeholder="AUTH-AAAA-000000" autocomplete="off" spellcheck="false" aria-label="Référence de vérification" required pattern="\s*[Aa][Uu][Tt][Hh]-\d{4}-\d{6}\s*"><button class="btn" type="submit">Vérifier</button><button class="btn s" type="button" id="cam" hidden>Scanner le QR code</button></form>
+<video id="v" hidden playsinline muted></video>
+<p class="note">La référence figure sous le QR code du document. Une vérification par la seule référence confirme le statut du document ; le scan du QR code confirme en plus que l'exemplaire présenté porte le code d'origine.</p>
+</div></div></section>
+
+<main>
+<div class="grille">
+<div class="carte"><div class="etape">1</div><h3>L'émetteur publie</h3><p>À l'approbation d'un document officiel, le logiciel de l'émetteur lui attribue une référence unique et un code secret, imprimés dans le QR code, puis publie un registre signé électroniquement.</p></div>
+<div class="carte"><div class="etape">2</div><h3>Vous scannez</h3><p>Votre navigateur calcule une empreinte de la référence et du code : ni l'un ni l'autre n'est transmis en clair. Le portail recherche l'empreinte dans le registre en service.</p></div>
+<div class="carte"><div class="etape">3</div><h3>Le portail répond</h3><p>Il indique le statut du document et les seules informations que l'émetteur a choisi de rendre publiques. Sans confirmation par le registre, aucun document n'est déclaré authentique.</p></div>
+</div>
+
+<div class="carte"><h2>Résultats possibles</h2>
+<ul class="statuts">
+<li><span class="pastille p-ok">Authentique</span><span>Le document figure dans le registre signé et il est en vigueur.</span></li>
+<li><span class="pastille p-warn">Expiré</span><span>Le document est authentique mais sa période de validité est terminée.</span></li>
+<li><span class="pastille p-warn">Remplacé, archivé ou obsolète</span><span>Le document est authentique mais n'est plus applicable.</span></li>
+<li><span class="pastille p-bad">Révoqué ou suspendu</span><span>L'émetteur a retiré la valeur du document, définitivement ou provisoirement.</span></li>
+<li><span class="pastille p-bad">Non authentifié</span><span>La référence existe, mais le code du QR ne correspond pas : l'exemplaire présenté a pu être falsifié.</span></li>
+<li><span class="pastille p-bad">Introuvable</span><span>Aucun document officiel ne correspond à cette référence.</span></li>
+</ul></div>
+
+<div class="carte"><h2>Registre en service</h2><p class="etat" id="etat">Interrogation du registre…</p></div>
+</main>
+<footer>Portail de vérification des documents émis avec le logiciel PZORT. Ce portail atteste qu'un document figure dans le registre signé de son émetteur ; il ne constitue ni une certification réglementaire, ni une preuve d'autorisation de l'émetteur. <a href="/confidentialite/">Données et confidentialité</a></footer>
+</body>
+</html>
