@@ -13,7 +13,7 @@ not_found_handling = "404-page"
 [[d1_databases]]
 binding = "DB"
 database_name = "pzort-verification"
-database_id = "E12750F9-DB5F-4CD3-A500-0393E414843B"
+database_id = "e12750f9-db5f-4cd3-a500-0393e414843b"
 migrations_dir = "migrations"
 
 [vars]
